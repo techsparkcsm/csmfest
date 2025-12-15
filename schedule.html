@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECHSPARK 2025 | Schedule</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="schedule.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">TECHSPARK 2025</div>
+
+  <div class="menu-btn" id="menuBtn">
+    <i class="fas fa-bars"></i>
+  </div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="guidelines.html">Guidelines</a></li>
+    <li><a href="rules.html">Rules</a></li>
+    <li><a href="schedule.html" class="active">Schedule</a></li>
+    <li><a href="coordinators.html">Coordinators</a></li>
+  </ul>
+</nav>
+
+<!-- HEADER -->
+<header class="timeline-header">
+  <h1>Event <span>Timeline</span></h1>
+  <p>Sync your time with the future</p>
+</header>
+
+<!-- TIMELINE -->
+<section class="timeline-wrapper">
+  <div class="timeline-table">
+
+    <div class="timeline-row head">
+      <div>EVENT NAME</div>
+      <div>TIME SLOT</div>
+      <div>VENUE LOCATION</div>
+    </div>
+
+    <div class="timeline-row">
+      <div class="event"><span class="dot cyan"></span>Poster Presentation</div>
+      <div class="time purple">01:00 PM</div>
+      <div class="venue">FF Room A101 – Block A</div>
+    </div>
+
+    <div class="timeline-row">
+      <div class="event"><span class="dot violet"></span>Technical Quiz</div>
+      <div class="time purple">01:15 PM</div>
+      <div class="venue">SF MCA Lab A215 – Block A</div>
+    </div>
+
+    <div class="timeline-row">
+      <div class="event"><span class="dot pink"></span>Snap2Prompt</div>
+      <div class="time purple">02:30 PM</div>
+      <div class="venue">SF MCA Lab A215 – Block A</div>
+    </div>
+
+    <div class="timeline-row">
+      <div class="event"><span class="dot cyan"></span>Start-Up Pitch</div>
+      <div class="time purple">01:00 PM</div>
+      <div class="venue">FF Android Lab A103 – Block A</div>
+    </div>
+
+    <div class="timeline-row">
+      <div class="event"><span class="dot cyan"></span>Reverse Coding</div>
+      <div class="time purple">01:00 PM</div>
+      <div class="venue">FF Android Lab A103 – Block A</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Follow SRK Institute of Technology</p>
+  <div class="social-icons">
+    <a href="https://www.instagram.com/srk_college_official_updates" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://youtube.com/@srkinstituteoftechnology" target="_blank"><i class="fab fa-youtube"></i></a>
+    <a href="https://www.linkedin.com/school/srk-institute-of-technology-enikepadu-vijayawada-521108-cc-x4-/" target="_blank"><i class="fab fa-linkedin"></i></a>
+  </div>
+</footer>
+
+<!-- JS FOR MOBILE MENU -->
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+  });
+</script>
+
+</body>
+</html>

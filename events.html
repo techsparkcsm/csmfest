@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECHSPARK 2025 | Events</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, rgba(10,15,60,0.9), rgba(0,0,0,0.9)),
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(0,0,0,0.8);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      color: #00e5ff;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      background: #00e5ff;
+      color: #000;
+    }
+
+    /* MENU BUTTON */
+    .menu-btn {
+      font-size: 28px;
+      color: #00e5ff;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* PAGE TITLE */
+    .page-title {
+      text-align: center;
+      padding: 50px 20px 30px;
+    }
+
+    .page-title h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 48px;
+      color: #00e5ff;
+      text-shadow: 0 0 20px rgba(0,229,255,0.6);
+    }
+
+    .page-title p {
+      margin-top: 10px;
+      font-size: 18px;
+      color: #ddd;
+    }
+
+    /* EVENTS GRID */
+    .events-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 40px 60px;
+      flex: 1;
+    }
+
+    .event-card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px);
+      transition: 0.4s;
+    }
+
+    .event-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 25px 45px rgba(0,0,0,0.7);
+    }
+
+    .event-card h3 {
+      font-size: 22px;
+      color: #ffca28;
+      margin-bottom: 10px;
+    }
+
+    .event-card p {
+      font-size: 15px;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    .register-btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 22px;
+      border-radius: 25px;
+      background: linear-gradient(45deg, #00e5ff, #2979ff);
+      color: #000;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* FOOTER */
+    footer {
+      background: rgba(0,0,0,0.9);
+      padding: 25px 0;
+      text-align: center;
+    }
+
+    footer p {
+      margin-bottom: 12px;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .social-icons a {
+      color: #fff;
+      font-size: 22px;
+      margin: 0 14px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #00e5ff;
+      transform: scale(1.2);
+    }
+
+    /* MOBILE MENU */
+    @media (max-width: 900px) {
+      .menu-btn { display: block; }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        background: rgba(0,0,0,0.95);
+        flex-direction: column;
+        width: 220px;
+        padding: 20px;
+        border-radius: 15px;
+        display: none;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links li {
+        text-align: center;
+        margin: 10px 0;
+      }
+
+      .events-container {
+        padding: 20px;
+      }
+
+      .page-title h2 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">TECHSPARK 2025</div>
+
+    <div class="menu-btn" id="menuBtn">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html" class="active">Events</a></li>
+      <li><a href="guidelines.html">Guidelines</a></li>
+      <li><a href="rules.html">Rules</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a href="coordinators.html">Coordinators</a></li>
+    </ul>
+  </nav>
+
+  <!-- TITLE -->
+  <div class="page-title">
+    <h2>Technical Events</h2>
+    <p>Explore, Compete & Innovate at SRK TECHSPARK 2025</p>
+  </div>
+
+  <!-- EVENTS -->
+  <div class="events-container">
+    <div class="event-card">
+      <h3>Poster Presentation</h3>
+      <p>Showcase technical ideas creatively.</p>
+      <a href="register.html" class="register-btn">Register</a>
+    </div>
+
+    <div class="event-card">
+      <h3>Technical Quiz</h3>
+      <p>Test your technical knowledge.</p>
+      <a href="register.html" class="register-btn">Register</a>
+    </div>
+
+    <div class="event-card">
+      <h3>Snap2Prompt</h3>
+      <p>Convert images into creative AI prompts.</p>
+      <a href="register.html" class="register-btn">Register</a>
+    </div>
+
+    <div class="event-card">
+      <h3>Reverse Coding</h3>
+      <p>Reconstruct logic from output.</p>
+      <a href="register.html" class="register-btn">Register</a>
+    </div>
+
+    <div class="event-card">
+      <h3>Start-Up Pitch</h3>
+      <p>Pitch innovative startup ideas.</p>
+      <a href="register.html" class="register-btn">Register</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Follow SRK Institute of Technology</p>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://www.linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+    });
+  </script>
+
+</body>
+</html>
